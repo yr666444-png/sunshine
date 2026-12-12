@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday Sunshine ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <main id="app">
+
+    <!-- 1. Welcome -->
+    <section class="screen active" id="welcome">
+      <div class="card">
+        <h1 class="script">Hey, Sunshine! ❤️</h1>
+        <div class="vid-wrap"><video src="1.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+        <p>Someone special made something just for you. ❤️</p>
+        <p>No skipping! Your surprise starts here. 😂</p>
+        <button class="btn" data-go="play">Let's Play ✨</button>
+      </div>
+    </section>
+
+    <!-- 2. Let's play -->
+    <section class="screen" id="play">
+      <div class="card">
+        <h2 class="script">Finally! You arrived. 😎</h2>
+        <video src="9.mp4" class="mini-vid" autoplay muted loop playsinline preload="auto"></video>
+        <p>Hope you're ready for some fun!</p>
+        <button class="btn" data-go="intro">I'm Ready! ❤️</button>
+      </div>
+    </section>
+
+    <!-- 2b. Birthday message -->
+    <section class="screen" id="intro">
+      <div class="card">
+        <div class="meme">
+          <span class="mt">ME WHEN IT'S MY BIRTHDAY</span>
+          <span class="me">👑💅</span>
+          <span class="mb">RESPECT THE QUEEN</span>
+        </div>
+        <h2 class="script">Happy Birthday, Sunshine! 🎂</h2>
+        <p>Today is your day, Queen! 👑 But before your surprise, let's test how well you know yourself. Five questions.
+          Easy, right? Don't disappoint me! 😂</p>
+        <button class="btn" data-go="quiz" id="startQuiz">Start the Quiz 🎯</button>
+      </div>
+    </section>
+
+    <!-- 3. Quiz -->
+    <section class="screen" id="quiz">
+      <div class="card">
+        <div class="progress">
+          <div class="bar" id="qBar"></div>
+        </div>
+        <p class="small" id="qCount">Question 1 of 5</p>
+        <h2 id="qText"></h2>
+        <div class="options" id="qOptions"></div>
+      </div>
+      <div class="overlay" id="reaction" hidden>
+        <div class="card">
+          <div class="vid-wrap"><video id="reactVideo" muted playsinline loop preload="auto"></video></div>
+          <div class="meme" id="reactMeme">
+            <span class="mt"></span>
+            <span class="me"></span>
+            <span class="mb"></span>
+          </div>
+          <h3 id="reactMsg"></h3>
+          <button class="btn" id="reactBtn">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Yes screens -->
+    <section class="screen yes" id="yes1">
+      <div class="card">
+        <h2>Having fun? Don't lie! 😂</h2>
+        <div class="vid-wrap"><video src="5.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+        <div class="meme">
+          <span class="mt">WHEN THE SURPRISE IS ACTUALLY GOOD</span>
+          <span class="me">😭</span>
+          <span class="mb">I'M NOT CRYING, YOU ARE</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-go="yes2">YESSS ❤️</button>
+          <button class="btn ghost no-btn">No 🙃</button>
+        </div>
+        <p class="nomsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen yes" id="yes2">
+      <div class="card">
+        <h2>Want your birthday surprise? 🎁</h2>
+        <div class="vid-wrap"><video src="6.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+        <div class="meme">
+          <span class="mt">ME WAITING FOR THE SURPRISE</span>
+          <span class="me">🧍‍♀️⏳</span>
+          <span class="mb">VERY PATIENTLY (NOT)</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-go="yes3">YES, obviously! 💖</button>
+          <button class="btn ghost no-btn">No 🙃</button>
+        </div>
+        <p class="nomsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen yes" id="yes3">
+      <div class="card">
+        <h2>Promise to keep smiling, even when I'm annoying? 😎</h2>
+        <div class="vid-wrap"><video src="7.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+        <div class="meme">
+          <span class="mt">SMILE KARO SUNSHINE</span>
+          <span class="me">😁</span>
+          <span class="mb">WARNA CAKE NAHI MILEGA</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-go="yes4">Pakka! 🥰</button>
+          <button class="btn ghost no-btn">No 🙃</button>
+        </div>
+        <p class="nomsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen yes" id="yes4">
+      <div class="card">
+        <h2>Enough waiting! Ready for the cake? 🎂</h2>
+        <div class="vid-wrap"><video src="5.mp4" autoplay muted loop playsinline preload="auto"></video></div>
+        <div class="meme">
+          <span class="mt">ME WHEN I SEE THE CAKE</span>
+          <span class="me">🎂🏃‍♀️💨</span>
+          <span class="mb">SPEED: 200 KM/H</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-go="dark">YES! SHOW ME! ❤️</button>
+          <button class="btn ghost no-btn">No 🙃</button>
+        </div>
+        <p class="nomsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 5. Dark room -->
+    <section class="screen" id="dark">
+      <div class="dark-inner" id="darkInner">
+        <div class="candles" id="darkCandles">
+          <div class="candle"><i class="flame"></i><b></b></div>
+          <div class="candle"><i class="flame"></i><b></b></div>
+          <div class="candle"><i class="flame"></i><b></b></div>
+        </div>
+        <h2 class="glow">Close your eyes, make a wish and blow the candles! 🕯️</h2>
+        <button class="btn" id="blowBtn">Make a Wish! 💨</button>
+      </div>
+      <div class="black-msg" id="blackMsg" hidden>
+        <video src="8.mp4" autoplay muted loop playsinline preload="auto" class="wait-vid"></video>
+        <p>WAIT PLEASE...<br>LET ME TURN ON THE LIGHTS!<br>Don't be impatient! 😭</p>
+      </div>
+    </section>
+
+    <!-- 6. Cake -->
+    <section class="screen" id="cake">
+      <div class="card cake-card">
+        <h1 class="script">HAPPY BIRTHDAY, SUNSHINE! ❤️</h1>
+        <div class="cake">
+          <div class="candles">
+            <div class="candle"><i class="flame"></i><b></b></div>
+            <div class="candle"><i class="flame"></i><b></b></div>
+            <div class="candle"><i class="flame"></i><b></b></div>
+          </div>
+          <div class="tier t-top">
+            <span class="berry" style="left:14%">🍓</span>
+            <span class="berry" style="left:44%">🍓</span>
+            <span class="berry" style="left:74%">🍓</span>
+          </div>
+          <div class="tier t-mid">
+            <span class="dot" style="left:12%"></span>
+            <span class="dot" style="left:32%"></span>
+            <span class="dot" style="left:52%"></span>
+            <span class="dot" style="left:72%"></span>
+            <span class="dot" style="left:90%"></span>
+          </div>
+          <div class="tier t-bot">
+            <span class="berry" style="left:8%">🍓</span>
+            <span class="berry" style="left:30%">🍓</span>
+            <span class="berry" style="left:52%">🍓</span>
+            <span class="berry" style="left:74%">🍓</span>
+          </div>
+          <div class="plate"></div>
+          <div class="cut-line" id="cutLine"></div>
+          <div class="knife" id="knife">🔪</div>
+        </div>
+        <p class="small" id="cutHint">The cake is yours... but save me one slice! 😂</p>
+        <div class="slice-box" id="sliceBox" hidden>
+          <div class="slice"><i></i><i></i><i></i><span class="berry">🍓</span></div>
+          <p>First slice belongs to the birthday girl! 🍰</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn ghost" id="cutBtn">Cut the Cake 🔪</button>
+          <button class="btn" data-go="balloons">One Last Surprise 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6b. Balloons -->
+    <section class="screen" id="balloons">
+      <div class="card">
+        <h2 class="script">Pop the balloons! 🎈</h2>
+        <p class="small" id="popHint">Each balloon has a little secret about you. Tap them all! ❤️</p>
+        <div class="balloon-field" id="balloonField"></div>
+        <div class="pop-msg" id="popMsg" aria-live="polite">&nbsp;</div>
+        <button class="btn" id="popNext" data-go="final" hidden>Open the Last Surprise 💌</button>
+      </div>
+    </section>
+
+    <!-- 7. Final -->
+    <section class="screen" id="final">
+      <div class="card letter">
+        <h1 class="script">Stay happy, Sunshine! ❤️</h1>
+        <div class="meme">
+          <span class="mt">ME EATING CAKE, PANI PURI &amp; WAFFLES</span>
+          <span class="me">🤤🍰</span>
+          <span class="mb">TOTALLY DRAMATIC, TOTALLY FINE</span>
+        </div>
+        <p>Happy Birthday, Sunshine! ❤️</p>
+        <p>I hope your birthday is filled with happiness, laughter, chocolates, pani puri, waffles and everything you
+          love.</p>
+        <p>Never stop being the funny, crazy, dramatic and amazing person you are. Keep smiling, keep shining and never
+          let that smile disappear.</p>
+        <p>We may have silly arguments, random conversations and countless funny moments, but that's what makes our
+          friendship special.</p>
+        <p>I hope this year brings you lots of happiness, success and beautiful memories.</p>
+        <p>Once again, Happy Birthday! 🎂</p>
+        <p class="sign">With lots of wishes,<br><span class="script">Your Best Friend Yash(kuposhit,duffer) ❤️</span>
+        </p>
+        <button class="btn" data-go="tata">Say Tata 👋</button>
+      </div>
+    </section>
+
+    <!-- 8. Tata -->
+    <section class="screen" id="tata">
+      <div class="card">
+        <div class="wave">👋</div>
+        <h1 class="script">Tata, Sunshine!</h1>
+        <div class="vid-wrap tata-vid">
+          <video src="4.mp4" autoplay muted loop playsinline preload="auto"></video>
+        </div>
+        <p>Surprise khatam, but birthday to abhi baki hai meri madam ji 😂❤️</p>
+        <p>Keep smiling, keep shining! ❤️</p>
+        <p>thank you for came in my life and please never leave me
+        <p>
+          <button class="btn ghost" id="replay">Watch Again 🔁</button>
+      </div>
+    </section>
+
+  </main>
+  <script src="script.js"></script>
+</body>
+
+</html>
