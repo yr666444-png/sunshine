@@ -18,7 +18,7 @@
     if (!v) return;
     v.muted = true;
     var p = v.play();
-    if (p && p.catch) p.catch(function () { });
+    if (p && p.catch) p.catch(function () {});
   }
 
   function syncVideos() {
